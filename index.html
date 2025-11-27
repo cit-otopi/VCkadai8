@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScriptを使った四則演算</title>
+    <script>
+        function tasu(operator) {
+            var v1 = document.getElementById("a").value;
+            var v2 = document.getElementById("b").value;
+            var num1 = Number(v1); 
+            var num2 = Number(v2);
+            var ans;
+
+            switch (operator) {
+                case '+':
+                    ans = num1 + num2;
+                    break;
+                case '-':
+                    ans = num1 - num2;
+                    break;
+                case '*':
+                    ans = num1 * num2;
+                    break;
+                case '/':
+                    ans = num1 / num2;
+                    break;
+                default:
+                    ans = 'エラー';
+            }
+            
+            document.getElementById("kotae").value = ans;
+        }
+    </script>
+</head>
+<body>
+    <h1>2つの数の計算</h1>
+    <form>
+        A= <input type="text" id="a" /><br>
+        B= <input type="text" id="b" /><br>
+        
+        <input type="button" onclick="tasu('+')" value="足し算">
+        <input type="button" onclick="tasu('-')" value="引き算">
+        <input type="button" onclick="tasu('*')" value="掛け算">
+        <input type="button" onclick="tasu('/')" value="割り算"><br>
+        
+        答え= <input type="text" id="kotae" />
+    </form>
+</body>
+</html>
